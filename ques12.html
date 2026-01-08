@@ -1,0 +1,96 @@
+<!-- Write JavaScript to demonstrate conditional statements and looping (for, while, do…while) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Conditionals & Loops</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        input, button {
+            margin: 5px 0;
+            padding: 5px;
+        }
+
+        #output {
+            margin-top: 15px;
+            background-color: white;
+            padding: 10px;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>JavaScript Conditional & Loop Demo</h1>
+
+    <!-- Conditional Statement Example -->
+    <h2>Check Number</h2>
+    <input type="number" id="num" placeholder="Enter a number">
+    <button onclick="checkNumber()">Check</button>
+
+    <div id="output"></div>
+
+    <!-- Loop Examples -->
+    <h2>Loops Output</h2>
+    <button onclick="runLoops()">Run Loops</button>
+    <div id="loopsOutput"></div>
+
+    <script>
+        // Conditional Statement (if...else)
+        function checkNumber() {
+            let n = Number(document.getElementById("num").value);
+            let output = "";
+            if (n > 0) {
+                output = n + " is Positive";
+            } else if (n < 0) {
+                output = n + " is Negative";
+            } else {
+                output = n + " is Zero";
+            }
+            document.getElementById("output").innerText = output;
+        }
+
+        // Loop Examples
+        function runLoops() {
+            let text = "";
+
+            // For loop
+            text += "For loop (1 to 5): ";
+            for (let i = 1; i <= 5; i++) {
+                text += i + " ";
+            }
+            text += "\n";
+
+            // While loop
+            text += "While loop (5 to 1): ";
+            let j = 5;
+            while (j >= 1) {
+                text += j + " ";
+                j--;
+            }
+            text += "\n";
+
+            // Do...While loop
+            text += "Do...While loop (even numbers 2 to 10): ";
+            let k = 2;
+            do {
+                text += k + " ";
+                k += 2;
+            } while (k <= 10);
+
+            document.getElementById("loopsOutput").innerText = text;
+        }
+    </script>
+
+</body>
+</html>

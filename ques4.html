@@ -1,0 +1,48 @@
+<!-- Design a webpage with an HTML form having text input, radio buttons, checkboxes, select menus, and submit/reset buttons -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sample HTML Form</title>
+</head>
+<body>
+
+    <h1>User Registration Form</h1>
+
+    <form>
+        <!-- Text Inputs -->
+        <label>Full Name:</label><br>
+        <input type="text" name="fullname" placeholder="Enter your name"><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email" placeholder="Enter your email"><br><br>
+
+        <!-- Radio Buttons -->
+        <label>Gender:</label><br>
+        <input type="radio" name="gender" value="male"> Male<br>
+        <input type="radio" name="gender" value="female"> Female<br>
+        <input type="radio" name="gender" value="other"> Other<br><br>
+
+        <!-- Checkboxes -->
+        <label>Skills:</label><br>
+        <input type="checkbox" name="skill1"> HTML<br>
+        <input type="checkbox" name="skill2"> CSS<br>
+        <input type="checkbox" name="skill3"> JavaScript<br><br>
+
+        <!-- Select Menu -->
+        <label>Course:</label><br>
+        <select name="course">
+            <option>Select a course</option>
+            <option>Web Development</option>
+            <option>Data Science</option>
+            <option>AI & ML</option>
+        </select><br><br>
+
+        <!-- Buttons -->
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+
+    </form>
+
+</body>
+</html>

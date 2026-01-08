@@ -1,0 +1,8 @@
+/* External CSS */
+.external-box {
+    background-color: lightblue;
+    padding: 20px;
+    border: 2px solid navy;
+    width: 250px;
+    margin-bottom: 20px;
+}

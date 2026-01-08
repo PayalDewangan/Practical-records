@@ -1,0 +1,56 @@
+<!-- Create a simple drawing using the <canvas> element: draw shapes and fill colors -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Canvas Drawing</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    canvas {
+      border: 2px solid black;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Simple Drawing Using Canvas</h2>
+
+  <canvas id="myCanvas" width="400" height="300"></canvas>
+
+  <script>
+    const canvas = document.getElementById("myCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // Draw Rectangle
+    ctx.fillStyle = "skyblue";
+    ctx.fillRect(20, 20, 150, 80);
+
+    // Draw Circle
+    ctx.beginPath();
+    ctx.arc(250, 60, 40, 0, Math.PI * 2);
+    ctx.fillStyle = "orange";
+    ctx.fill();
+
+    // Draw Line
+    ctx.beginPath();
+    ctx.moveTo(20, 150);
+    ctx.lineTo(380, 150);
+    ctx.strokeStyle = "green";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Draw Text
+    ctx.fillStyle = "black";
+    ctx.font = "20px Arial";
+    ctx.fillText("Canvas Drawing", 120, 220);
+  </script>
+
+</body>
+</html>

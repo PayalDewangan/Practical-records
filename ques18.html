@@ -1,0 +1,73 @@
+<!-- Create and manipulate elements using JavaScript: append, remove, or modify child nodes -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Manipulation</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    ul {
+      margin-top: 15px;
+    }
+
+    li {
+      padding: 8px;
+      margin: 5px 0;
+      background-color: lightgray;
+      cursor: pointer;
+    }
+
+    li:hover {
+      background-color: #ccc;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>DOM Create, Append, Remove & Modify</h2>
+
+  <button onclick="addItem()">Add Item</button>
+  <button onclick="removeItem()">Remove Last Item</button>
+  <button onclick="modifyItem()">Modify First Item</button>
+
+  <ul id="list">
+    <li>Item 1</li>
+    <li>Item 2</li>
+  </ul>
+
+  <script>
+    const list = document.getElementById("list");
+    let count = 3;
+
+    // Create & Append a new element
+    function addItem() {
+      const li = document.createElement("li");
+      li.textContent = "Item " + count;
+      list.appendChild(li);
+      count++;
+    }
+
+    // Remove last child
+    function removeItem() {
+      if (list.lastElementChild) {
+        list.removeChild(list.lastElementChild);
+      }
+    }
+
+    // Modify first child
+    function modifyItem() {
+      if (list.firstElementChild) {
+        list.firstElementChild.textContent = "Modified Item";
+        list.firstElementChild.style.backgroundColor = "lightgreen";
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!-- Create and invoke user-defined functions in JavaScript; use var, let, and const for scope demonstration -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Functions & Variable Scope</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        button {
+            margin: 5px 0;
+            padding: 5px 10px;
+        }
+
+        #output {
+            margin-top: 10px;
+            background-color: white;
+            padding: 10px;
+            border: 1px solid #333;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>JavaScript Functions & Scope Demo</h1>
+
+    <h2>User-Defined Functions</h2>
+    <button onclick="greetUser()">Greet</button>
+    <button onclick="sumNumbers(5, 10)">Add 5 + 10</button>
+
+    <h2>Variable Scope Demonstration</h2>
+    <button onclick="showScope()">Show Scope</button>
+
+    <div id="output"></div>
+
+    <script>
+        // ----------------------------
+        // User-defined Functions
+        // ----------------------------
+
+        // Function with no parameters
+        function greetUser() {
+            alert("Hello! Welcome to JavaScript Functions.");
+        }
+
+        // Function with parameters and return
+        function sumNumbers(a, b) {
+            let result = a + b;
+            document.getElementById("output").innerText = "Sum: " + result;
+        }
+
+        // ----------------------------
+        // Variable Scope Demonstration
+        // ----------------------------
+
+        function showScope() {
+            var globalVar = "I am a var variable";   // Function-scoped
+            let blockLet = "I am a let variable";    // Block-scoped
+            const blockConst = "I am a const variable"; // Block-scoped
+
+            let outputText = "";
+
+            if (true) {
+                var localVar = "var inside if block";
+                let localLet = "let inside if block";
+                const localConst = "const inside if block";
+
+                outputText += "Inside if-block:\n";
+                outputText += localVar + "\n";      // Accessible
+                outputText += localLet + "\n";      // Accessible
+                outputText += localConst + "\n";    // Accessible
+            }
+
+            outputText += "\nOutside if-block:\n";
+            outputText += localVar + "\n";          // Accessible (var is function-scoped)
+            // console.log(localLet);               // Error if uncommented (block-scoped)
+            // console.log(localConst);             // Error if uncommented (block-scoped)
+
+            outputText += globalVar + "\n";         // Accessible
+            outputText += blockLet + "\n";          // Accessible
+            outputText += blockConst + "\n";        // Accessible
+
+            document.getElementById("output").innerText = outputText;
+        }
+    </script>
+
+</body>
+</html>

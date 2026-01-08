@@ -1,0 +1,105 @@
+<!-- Handle HTML form validation using JavaScript events like onsubmit, oninput, and use alert() for feedback -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Validation using JavaScript</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        .form-box {
+            background-color: white;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border: 2px solid #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 6px;
+            margin: 8px 0;
+        }
+
+        span {
+            color: red;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-box">
+        <h2>Registration Form</h2>
+
+        <!-- onsubmit event -->
+        <form onsubmit="return validateForm()">
+
+            <!-- oninput event -->
+            <label>Name:</label>
+            <input type="text" id="name" oninput="checkName()">
+            <span id="nameError"></span>
+
+            <label>Email:</label>
+            <input type="text" id="email" oninput="checkEmail()">
+            <span id="emailError"></span>
+
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+
+    <script>
+        // Validate name while typing (oninput)
+        function checkName() {
+            let name = document.getElementById("name").value;
+            if (name.length < 3) {
+                document.getElementById("nameError").innerText =
+                    "Name must be at least 3 characters";
+            } else {
+                document.getElementById("nameError").innerText = "";
+            }
+        }
+
+        // Validate email while typing (oninput)
+        function checkEmail() {
+            let email = document.getElementById("email").value;
+            if (!email.includes("@")) {
+                document.getElementById("emailError").innerText =
+                    "Invalid email format";
+            } else {
+                document.getElementById("emailError").innerText = "";
+            }
+        }
+
+        // Validate form on submit (onsubmit)
+        function validateForm() {
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+
+            if (name === "" || email === "") {
+                alert("All fields are required!");
+                return false; // stop form submission
+            }
+
+            if (name.length < 3) {
+                alert("Name must be at least 3 characters long");
+                return false;
+            }
+
+            if (!email.includes("@")) {
+                alert("Please enter a valid email address");
+                return false;
+            }
+
+            alert("Form submitted successfully!");
+            return true; // allow form submission
+        }
+    </script>
+
+</body>
+</html>
